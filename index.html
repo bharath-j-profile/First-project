@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>MediQueue — Digital Queue Management System for Health Camps</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">+</div>
+        <div class="brand-text">
+          <h1>MediQueue</h1>
+          <span>Digital Queue, Price Transparency &amp; Offline QR • RNSIT Batch 74</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="main-nav" aria-label="Primary Navigation">
+        <button class="nav-tab active" data-tab="overview">Overview &amp; Report</button>
+        <button class="nav-tab" data-tab="patient">Patient Portal</button>
+        <button class="nav-tab" data-tab="prices">Prices &amp; Subsidies</button>
+        <button class="nav-tab" data-tab="staff">Staff / Doctor Queue</button>
+        <button class="nav-tab" data-tab="verifier">Offline QR Verifier</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="network-toggle" class="net-pill online" title="Simulate hospital server/network failure">
+          <span class="net-dot"></span>
+          <span id="network-label">Online</span>
+        </button>
+        <button id="auth-open-btn" class="session-pill" title="Sign in via Gmail OTP or switch RBAC role">
+          <span id="session-badge">Patient: Bharath J</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" class="container"></main>
+
+  <footer class="footer">
+    <strong>MediQueue</strong> — Community / Societal Project (1BCP308) • Department of CSE (AI&amp;ML), RNS Institute of Technology, Bengaluru • Batch 74 (Bharath J, Aarav Mishra, Anirudh G, Akruth K V) • Guide: Mrs. Jayshree Nagraj
+  </footer>
+
+  <!-- Gmail OTP Login & RBAC Role Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="auth-modal-title" style="margin:0;">Gmail OTP Login &amp; Role Access</h3>
+        <button id="auth-close-btn" class="btn btn-sm">Close</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
+        6-digit OTP is hashed (SHA-256) with a 5-minute expiry and 3-attempt limit (Section 5.6).
+      </p>
+
+      <div class="field">
+        <label for="otp-email">Gmail Address (@gmail.com)</label>
+        <input id="otp-email" class="input" type="email" placeholder="example@gmail.com" value="bharath.j@gmail.com" />
+      </div>
+      <div class="field">
+        <label for="otp-role">Role (RBAC)</label>
+        <select id="otp-role" class="input">
+          <option value="Patient">Patient</option>
+          <option value="Reception/Staff">Reception/Staff</option>
+          <option value="Doctor">Doctor</option>
+          <option value="Hospital Admin">Hospital Admin</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button id="send-otp-btn" class="btn btn-primary">Send 6-Digit OTP</button>
+      </div>
+
+      <div id="otp-inbox-box" class="alert alert-info hidden"></div>
+
+      <div id="otp-verify-section" class="hidden">
+        <div class="field">
+          <label for="otp-code-input">Enter 6-Digit OTP</label>
+          <input id="otp-code-input" class="input" type="text" maxlength="6" placeholder="123456" />
+        </div>
+        <button id="verify-otp-btn" class="btn btn-primary">Verify &amp; Issue Session</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+      <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:8px;">
+        Quick Demo Role Switcher (For Evaluation):
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button class="btn btn-sm quick-role" data-role="Patient">Patient</button>
+        <button class="btn btn-sm quick-role" data-role="Reception/Staff">Reception/Staff</button>
+        <button class="btn btn-sm quick-role" data-role="Doctor">Doctor</button>
+        <button class="btn btn-sm quick-role" data-role="Hospital Admin">Hospital Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Sandbox Modal -->
+  <div id="pay-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">Payment Gateway Sandbox</h3>
+        <button id="pay-close-btn" class="btn btn-sm">Close</button>
+      </div>
+      <div id="pay-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

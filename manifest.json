@@ -1,0 +1,16 @@
+{
+  "name": "MediQueue — Digital Queue Management System for Health Camps",
+  "short_name": "MediQueue",
+  "description": "Integrated health camp & hospital OPD platform combining live Hold-enabled queue management, ECDSA offline-verifiable signed QR appointments, medicine price transparency, government subsidies, and sandbox payments.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f8f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M28 16h8v12h12v8H36v12h-8V36H16v-8h12z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}
